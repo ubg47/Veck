@@ -1,0 +1,1 @@
+No Content: https://veck.io/ads/adapters/adinplay-ads.js

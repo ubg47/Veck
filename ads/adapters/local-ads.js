@@ -1,0 +1,1 @@
+No Content: https://veck.io/ads/adapters/local-ads.js
