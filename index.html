@@ -525,16 +525,20 @@
         return "Build"; // fallback
       }
       // Safe Streaming Assets URL
-      function getSafeStreamingAssetsUrl() {
-        try {
-          if (typeof window.SDK?.getStreamingAssetsUrl === "function") {
-            return window.SDK.getStreamingAssetsUrl();
-          }
-        } catch (e) {
-          console.warn("SDK.getStreamingAssetsUrl failed:", e);
-        }
-        return "/StreamingAssets"; // fallback
-      }
+function getSafeStreamingAssetsUrl() {
+  try {
+    if (typeof window.SDK?.getStreamingAssetsUrl === "function") {
+      return window.SDK.getStreamingAssetsUrl();
+    }
+  } catch (e) {
+    console.warn("SDK.getStreamingAssetsUrl failed:", e);
+  }
+
+  return new URL(
+    "StreamingAssets/",
+    document.baseURI
+  ).href.replace(/\/$/, "");
+}
       // Safe Static Resolution Scale Multi
       function getSafeStaticResolutionScaleMulti() {
         try {
