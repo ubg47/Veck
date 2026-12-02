@@ -7,6 +7,7 @@
     <base href="./">
     <script>
       window.ENABLE_ADS = true;
+      window.unityInstance = null;
     </script>
     <title>Veck.io | FPS io Game - Play Veck io Online</title>
     <meta name="description" content="Veck.io is the ultimate FPS io game. Play Veck.io online and join the fight with players around the world.">
@@ -613,6 +614,8 @@ function getSafeStreamingAssetsUrl() {
             }
           }).then(function(unityInstance) {
             window.unityInstance = unityInstance;
+            window.dispatchEvent(new Event("unity-ready"));
+            
             if (window.SDK && typeof window.SDK.loadingEnd === 'function') {
               window.SDK.loadingEnd();
             }
@@ -669,9 +672,6 @@ function getSafeStreamingAssetsUrl() {
         }
       });
     </script>
-    <script>
-  var unityInstance = null;
-</script>
     <noscript>Please enable JavaScript to run this game! Learn how <a href="https://support.google.com/adsense/answer/12654" target="_blank" rel="noopener noreferrer">here</a>. </noscript>
     <script src="s/cursor.js" defer="defer"></script>
     <script src="s/pwa.js" defer="defer"></script>
