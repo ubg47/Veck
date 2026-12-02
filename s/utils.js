@@ -174,6 +174,10 @@ window.addEventListener('popstate', function(event) {
 });
 
 function sendPopState() {
+  if (!window.unityInstance) {
+    console.warn("Unity is not ready yet. Skipping popstate message.");
+    return;
+}
   unityInstance.SendMessage('BrowserHistoryManager', 'PopState', window.location.pathname);
 }
 
